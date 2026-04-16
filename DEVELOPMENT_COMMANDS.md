@@ -18,6 +18,30 @@ Password: password
 
 ---
 
+## Local Setup Helpers
+
+```bash
+# Run a full local environment scan, install missing tools, and validate the app
+bash system-scan.sh
+
+# Validate required tools and VS Code extensions
+bash scripts/setup-dev.sh --check
+
+# Install Ubuntu packages, recommended extensions, and sample env files
+bash scripts/setup-dev.sh --all
+
+# Copy sample env files to working envs if missing
+bash scripts/setup-dev.sh --copy-env
+
+# Validate .env files
+bash scripts/validate-env.sh
+
+# Validate API endpoints and frontend type checking
+bash scripts/validate-api.sh
+```
+
+---
+
 ## Backend (Laravel)
 
 ```bash

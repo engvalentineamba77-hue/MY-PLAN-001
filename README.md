@@ -80,6 +80,9 @@ VALION_STRATEGY_LIFES/
 ## Quick Start
 
 ```bash
+# Run the local environment scan, install missing tools, and validate the app
+bash system-scan.sh
+
 # Start everything (backend + frontend)
 bash start.sh
 
@@ -96,6 +99,15 @@ cd backend/laravel
 composer install
 php artisan migrate --seed
 php artisan serve --port=8000
+```
+
+> Recommended VS Code extensions are configured in `.vscode/extensions.json`.
+
+```bash
+# Frontend
+cd frontend
+npm install
+npm run dev
 
 # Frontend
 cd frontend

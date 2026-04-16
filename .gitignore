@@ -64,6 +64,11 @@ node_modules/
 
 # dotenv environment variables file
 .env
+backend/laravel/.env
+
+# Generated Laravel artifacts
+backend/laravel/.phpunit.result.cache
+backend/laravel/database/database.sqlite
 
 # dataconnect generated files
 .dataconnect

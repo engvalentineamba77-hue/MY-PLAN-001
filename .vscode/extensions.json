@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "ms-python.python",
+    "ms-azuretools.vscode-docker",
+    "ms-azuretools.vscode-azurecli",
+    "mhutchie.git-graph",
+    "eamodio.gitlens"
+  ]
+}
