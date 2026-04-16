@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>VALION STRATEGY</title>
+
+    <!-- Google Fonts — preconnect + display=swap for fast render -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    </noscript>
+
+    <!-- Font Awesome — load only after page is interactive -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+    </noscript>
+
+    <!-- Critical inline styles — prevent flash of unstyled content -->
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; background: #f9fafb; }
+      #root { min-height: 100vh; }
+      /* Loading spinner shown before React mounts */
+      #app-loader {
+        position: fixed; inset: 0; background: #000;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        z-index: 9999; transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      #app-loader.hidden {
+        opacity: 0; pointer-events: none;
+        transform: scale(1.05);
+      }
+      #app-loader .logo {
+        color: #FFD700; font-size: 2.5rem; font-weight: 900;
+        letter-spacing: 0.3em; font-family: system-ui, sans-serif;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+      }
+      #app-loader .sub {
+        color: #FFD700; font-size: 0.65rem; font-weight: 600;
+        letter-spacing: 0.5em; font-family: system-ui, sans-serif;
+        margin-bottom: 2rem; opacity: 0.8;
+      }
+      #app-loader .spinner {
+        width: 32px; height: 32px;
+        border: 2px solid rgba(255,215,0,0.2);
+        border-top-color: #FFD700;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+    <script type="module" crossorigin src="/assets/index-qrrvGOse.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-core-DAWOTFr9.js">
+    <link rel="modulepreload" crossorigin href="/assets/toast-BcH0dhZj.js">
+    <link rel="modulepreload" crossorigin href="/assets/router-DZrfW5-w.js">
+    <link rel="modulepreload" crossorigin href="/assets/utils-g4dTxRmp.js">
+    <link rel="modulepreload" crossorigin href="/assets/axios-BOeqtr82.js">
+    <link rel="modulepreload" crossorigin href="/assets/icons-C73d7RVU.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CYer_1rJ.css">
+  </head>
+  <body>
+    <!-- Native loading screen — shown instantly, hidden when React mounts -->
+    <div id="app-loader">
+      <div class="logo">VALION</div>
+      <div class="sub">LIFE STRATEGY</div>
+      <div class="spinner"></div>
+    </div>
+
+    <div id="root"></div>
+
+    <!-- Paystack — loaded lazily only when payment is needed -->
+    <script>
+      window.__loadPaystack = function() {
+        if (window.PaystackPop) return Promise.resolve();
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = 'https://js.paystack.co/v1/inline.js';
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      };
+    </script>
+
+
+    <!-- Hide loader once React has mounted -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const appLoader = document.getElementById('app-loader');
+        window.__hideLoader = function() {
+          if (!appLoader) return;
+          appLoader.classList.add('hidden');
+          window.setTimeout(function() {
+            if (appLoader && appLoader.parentNode) {
+              appLoader.parentNode.removeChild(appLoader);
+            }
+          }, 500);
+        };
+      });
+      window.addEventListener('load', function() {
+        if (typeof window.__hideLoader === 'function') {
+          window.__hideLoader();
+        }
+      });
+    </script>
+  </body>
+</html>

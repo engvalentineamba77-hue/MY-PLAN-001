@@ -1,0 +1,42 @@
+runtime: php83
+env: standard
+
+runtime_config:
+  document_root: public
+
+env_variables:
+  APP_ENV: production
+  APP_DEBUG: false
+  
+  # GAE filesystem is read-only; redirect storage to /tmp
+  APP_STORAGE: /tmp
+  VIEW_COMPILED_PATH: /tmp
+  
+  # Use database or cookie for sessions/cache in serverless
+  SESSION_DRIVER: cookie
+  CACHE_DRIVER: database
+  
+  # Logging to stderr so it shows up in GCP Logs Explorer
+  LOG_CHANNEL: stderr
+
+  # Database Configuration (Assuming Cloud SQL)
+  DB_CONNECTION: mysql
+  # Replace with your Cloud SQL instance connection name
+  # DB_SOCKET: /cloudsql/YOUR_PROJECT_ID:REGION:INSTANCE_NAME
+
+# Securely pull sensitive values from Google Cloud Secret Manager
+secrets:
+  APP_KEY: projects/YOUR_PROJECT_ID/secrets/APP_KEY/versions/latest
+  DB_PASSWORD: projects/YOUR_PROJECT_ID/secrets/DB_PASSWORD/versions/latest
+  PAYSTACK_SECRET_KEY: projects/YOUR_PROJECT_ID/secrets/PAYSTACK_SECRET_KEY/versions/latest
+
+handlers:
+  - url: /favicon\.ico
+    static_files: public/favicon.ico
+    upload: public/favicon.ico
+
+  - url: /static
+    static_dir: public/static
+
+  - url: /.*
+    script: auto

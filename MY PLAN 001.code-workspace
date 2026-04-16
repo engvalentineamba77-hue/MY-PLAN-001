@@ -1,0 +1,26 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"name": "samples",
+			"path": "../../.aitk/samples"
+		}
+	],
+	"settings": {
+		"yaml.schemas": {
+			"https://gitlab.com/appsemble/appsemble/-/raw/HEAD/packages/cli/assets/appsemblerc.schema.json": "output:extension-output-ms-kubernetes-tools.vscode-kubernetes-tools-%231-Kubernetes"
+		},
+		"chat.hookFilesLocations": {
+			".github/hooks": true,
+			".claude/settings.local.json": true,
+			".claude/settings.json": true,
+			"~/.copilot/hooks": true,
+			"~/.claude/settings.json": true,
+			"~/.agents/hooks": true,
+			".agents/hooks": true
+		},
+		"git.ignoreLimitWarning": true
+	}
+}

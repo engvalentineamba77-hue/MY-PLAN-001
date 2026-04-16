@@ -1,0 +1,31 @@
+# Backend Dockerfile for Valion Strategy Laravel API
+FROM php:8.3-fpm-alpine
+
+RUN apk add --no-cache \
+    bash \
+    git \
+    curl \
+    libzip-dev \
+    zip \
+    unzip \
+    oniguruma-dev \
+    icu-dev \
+    shadow \
+    openssh-client \
+  && docker-php-ext-install intl pdo pdo_mysql zip bcmath opcache
+
+# Install Composer
+RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+
+WORKDIR /var/www/html
+
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-progress
+
+COPY . .
+
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+
+EXPOSE 8000
+
+CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]

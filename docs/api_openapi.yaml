@@ -1,0 +1,793 @@
+openapi: 3.0.3
+info:
+  title: VALION STRATEGY API
+  description: |
+    RESTful API for the Roar Arena entertainment venue management platform.
+    Covers talent management, events, ticketing, sponsorships, phases,
+    finance, messaging, reviews, partners, advisory board, venue scouting,
+    and financing tracking.
+  version: 2.0.0
+  contact:
+    name: Valentine Amba
+    email: valentine@valionstrategy.com
+  license:
+    name: MIT
+
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development
+  - url: https://api.roararena.com/api/v1
+    description: Production
+
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string, format: email }
+        role: { type: string, enum: [user, talent, admin, sponsor] }
+        phone: { type: string, nullable: true }
+        active: { type: boolean }
+        verified: { type: boolean }
+        created_at: { type: string, format: date-time }
+
+    Talent:
+      type: object
+      properties:
+        id: { type: integer }
+        user_id: { type: integer }
+        stage_name: { type: string }
+        category: { type: string, enum: [music, comedy, theater, dance, spoken_word, other] }
+        bio: { type: string }
+        booking_rate: { type: number, nullable: true }
+        verified: { type: boolean }
+        rating: { type: number }
+        events_count: { type: integer }
+        followers_count: { type: integer }
+
+    Event:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        description: { type: string }
+        venue_id: { type: integer }
+        organizer_id: { type: integer }
+        start_time: { type: string, format: date-time }
+        end_time: { type: string, format: date-time }
+        city: { type: string, enum: [akwa_ibom, ibadan, lagos, port_harcourt] }
+        ticket_price: { type: number, nullable: true }
+        max_attendees: { type: integer }
+        current_attendees: { type: integer }
+        status: { type: string, enum: [upcoming, ongoing, completed, cancelled] }
+        featured: { type: boolean }
+
+    Ticket:
+      type: object
+      properties:
+        id: { type: integer }
+        event_id: { type: integer }
+        user_id: { type: integer }
+        quantity: { type: integer }
+        total_price: { type: number }
+        status: { type: string, enum: [pending, confirmed, cancelled] }
+        payment_reference: { type: string, nullable: true }
+        checked_in: { type: boolean }
+
+    Sponsor:
+      type: object
+      properties:
+        id: { type: integer }
+        company_name: { type: string }
+        contact_email: { type: string }
+        sponsorship_level: { type: string, enum: [platinum, gold, silver, bronze] }
+        sponsorship_amount: { type: number, nullable: true }
+        active: { type: boolean }
+
+    Phase:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        order: { type: integer }
+        status: { type: string, enum: [not_started, in_progress, completed, blocked] }
+        deliverables: { type: array, items: { $ref: '#/components/schemas/Deliverable' } }
+
+    Deliverable:
+      type: object
+      properties:
+        id: { type: integer }
+        phase_id: { type: integer }
+        title: { type: string }
+        completed: { type: boolean }
+        priority: { type: string, enum: [high, medium, low] }
+
+    Venue:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        address: { type: string }
+        city: { type: string }
+        capacity: { type: integer }
+        active: { type: boolean }
+
+    Message:
+      type: object
+      properties:
+        id: { type: integer }
+        sender_id: { type: integer }
+        receiver_id: { type: integer }
+        content: { type: string }
+        read: { type: boolean }
+        created_at: { type: string, format: date-time }
+
+    Review:
+      type: object
+      properties:
+        id: { type: integer }
+        user_id: { type: integer }
+        reviewable_type: { type: string, enum: [event, talent, venue] }
+        reviewable_id: { type: integer }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        comment: { type: string, nullable: true }
+        approved: { type: boolean }
+
+    Partner:
+      type: object
+      properties:
+        id: { type: integer }
+        company_name: { type: string }
+        type: { type: string, enum: [anchor, strategic, media, technology, financial, community] }
+        status: { type: string, enum: [prospect, contacted, negotiating, loi_sent, loi_signed, active, inactive] }
+        deal_value: { type: number, nullable: true }
+
+    AdvisoryMember:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        title: { type: string }
+        expertise: { type: string, enum: [business, legal, finance, technology, entertainment, marketing, operations, community] }
+        status: { type: string, enum: [invited, confirmed, active, inactive] }
+
+    VenueSite:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        address: { type: string }
+        city: { type: string }
+        status: { type: string, enum: [identified, visited, shortlisted, negotiating, acquired, rejected] }
+        asking_price: { type: number, nullable: true }
+        score: { type: integer, nullable: true }
+
+    FinancingLOI:
+      type: object
+      properties:
+        id: { type: integer }
+        institution_name: { type: string }
+        type: { type: string, enum: [bank_loan, investor, grant, crowdfunding, personal, other] }
+        status: { type: string, enum: [prospect, contacted, application_submitted, pre_approved, approved, rejected, withdrawn] }
+        amount_requested: { type: number, nullable: true }
+        amount_approved: { type: number, nullable: true }
+
+    FinanceSummary:
+      type: object
+      properties:
+        monthly_income: { type: number }
+        monthly_expenses: { type: number }
+        monthly_savings: { type: number }
+        savings_rate: { type: number }
+        emergency_fund: { type: object }
+        venue_fund: { type: object }
+        projections: { type: array }
+
+    PaginatedMeta:
+      type: object
+      properties:
+        total: { type: integer }
+        current_page: { type: integer }
+        last_page: { type: integer }
+        per_page: { type: integer }
+
+    Error:
+      type: object
+      properties:
+        message: { type: string }
+        errors: { type: object, nullable: true }
+
+paths:
+  # ── Authentication ────────────────────────────────────────────────────────────
+  /auth/register:
+    post:
+      tags: [Authentication]
+      summary: Register new user
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                role: { type: string, enum: [user, talent, admin, sponsor] }
+      responses:
+        '201': { description: User created, content: { application/json: { schema: { properties: { user: { $ref: '#/components/schemas/User' }, token: { type: string } } } } } }
+        '422': { description: Validation error }
+
+  /auth/login:
+    post:
+      tags: [Authentication]
+      summary: Login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '200': { description: Login successful }
+        '401': { description: Invalid credentials }
+
+  /auth/logout:
+    post:
+      tags: [Authentication]
+      summary: Logout (revoke token)
+      responses:
+        '200': { description: Logged out }
+
+  /auth/forgot-password:
+    post:
+      tags: [Authentication]
+      summary: Send password reset link
+      security: []
+      responses:
+        '200': { description: Reset link sent (always 200 to prevent enumeration) }
+
+  /auth/reset-password:
+    post:
+      tags: [Authentication]
+      summary: Reset password with token
+      security: []
+      responses:
+        '200': { description: Password reset }
+        '422': { description: Invalid token }
+
+  /users/me:
+    get:
+      tags: [Authentication]
+      summary: Get authenticated user
+      responses:
+        '200': { description: Current user, content: { application/json: { schema: { $ref: '#/components/schemas/User' } } } }
+
+  # ── Talents ───────────────────────────────────────────────────────────────────
+  /talents:
+    get:
+      tags: [Talents]
+      summary: List talents
+      security: []
+      parameters:
+        - { name: search, in: query, schema: { type: string } }
+        - { name: category, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer } }
+      responses:
+        '200': { description: Paginated talent list }
+    post:
+      tags: [Talents]
+      summary: Create talent profile
+      responses:
+        '201': { description: Talent created }
+
+  /talents/{id}:
+    get:
+      tags: [Talents]
+      summary: Get talent by ID
+      security: []
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Talent detail }
+    put:
+      tags: [Talents]
+      summary: Update talent
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Updated }
+    delete:
+      tags: [Talents]
+      summary: Delete talent
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '204': { description: Deleted }
+
+  # ── Events ────────────────────────────────────────────────────────────────────
+  /events:
+    get:
+      tags: [Events]
+      summary: List events (upcoming first)
+      security: []
+      parameters:
+        - { name: search, in: query, schema: { type: string } }
+        - { name: city, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Event list }
+    post:
+      tags: [Events]
+      summary: Create event
+      responses:
+        '201': { description: Event created }
+
+  /events/{id}:
+    get:
+      tags: [Events]
+      summary: Get event with venue and talents
+      security: []
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Event detail }
+    put:
+      tags: [Events]
+      summary: Update event
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Updated }
+    delete:
+      tags: [Events]
+      summary: Delete event
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '204': { description: Deleted }
+
+  /events/{id}/tickets:
+    get:
+      tags: [Events, Tickets]
+      summary: Get tickets for event
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Ticket list }
+    post:
+      tags: [Events, Tickets]
+      summary: Purchase ticket (legacy — use /payments/initiate)
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '201': { description: Ticket created }
+
+  # ── Tickets ───────────────────────────────────────────────────────────────────
+  /tickets/{id}:
+    get:
+      tags: [Tickets]
+      summary: Get ticket by ID
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Ticket detail }
+
+  /tickets/{id}/check-in:
+    put:
+      tags: [Tickets]
+      summary: Check in a ticket
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Checked in }
+
+  # ── Payments (Paystack) ───────────────────────────────────────────────────────
+  /payments/initiate/{eventId}:
+    post:
+      tags: [Payments]
+      summary: Initiate Paystack payment for ticket
+      parameters: [{ name: eventId, in: path, required: true, schema: { type: integer } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [quantity]
+              properties:
+                quantity: { type: integer, minimum: 1, maximum: 10 }
+      responses:
+        '200': { description: Payment initialized with authorization_url }
+        '422': { description: Sold out or invalid event }
+
+  /payments/verify:
+    post:
+      tags: [Payments]
+      summary: Verify Paystack payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reference]
+              properties:
+                reference: { type: string }
+      responses:
+        '200': { description: Payment verified, ticket confirmed }
+
+  /payments/callback:
+    get:
+      tags: [Payments]
+      summary: Paystack webhook callback
+      security: []
+      responses:
+        '200': { description: Callback processed }
+
+  /payments/my-tickets:
+    get:
+      tags: [Payments]
+      summary: Get authenticated user's tickets
+      responses:
+        '200': { description: User ticket list }
+
+  # ── Sponsors ──────────────────────────────────────────────────────────────────
+  /sponsors:
+    get:
+      tags: [Sponsors]
+      summary: List sponsors
+      security: []
+      responses:
+        '200': { description: Sponsor list }
+    post:
+      tags: [Sponsors]
+      summary: Create sponsor
+      responses:
+        '201': { description: Sponsor created }
+
+  /sponsors/{id}:
+    get:
+      tags: [Sponsors]
+      summary: Get sponsor
+      security: []
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Sponsor detail }
+    put:
+      tags: [Sponsors]
+      summary: Update sponsor
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Updated }
+    delete:
+      tags: [Sponsors]
+      summary: Delete sponsor
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '204': { description: Deleted }
+
+  # ── Phases ────────────────────────────────────────────────────────────────────
+  /phases:
+    get:
+      tags: [Phases]
+      summary: List all phases with deliverables
+      security: []
+      responses:
+        '200': { description: Phase list }
+
+  /phases/{id}/progress:
+    post:
+      tags: [Phases]
+      summary: Toggle deliverable completion
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [deliverable_id, completed]
+              properties:
+                deliverable_id: { type: integer }
+                completed: { type: boolean }
+      responses:
+        '200': { description: Deliverable updated }
+
+  # ── Finance ───────────────────────────────────────────────────────────────────
+  /finance/summary:
+    get:
+      tags: [Finance]
+      summary: Get financial summary
+      security: []
+      responses:
+        '200': { description: Finance summary, content: { application/json: { schema: { $ref: '#/components/schemas/FinanceSummary' } } } }
+    put:
+      tags: [Finance]
+      summary: Update financial figures
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                monthly_income: { type: number }
+                monthly_expenses: { type: number }
+                emergency_fund_current: { type: number }
+                venue_fund_current: { type: number }
+      responses:
+        '200': { description: Updated summary }
+
+  # ── Venues ────────────────────────────────────────────────────────────────────
+  /venues:
+    get:
+      tags: [Venues]
+      summary: List active venues
+      security: []
+      responses:
+        '200': { description: Venue list }
+    post:
+      tags: [Venues]
+      summary: Create venue
+      responses:
+        '201': { description: Venue created }
+
+  # ── Cities ────────────────────────────────────────────────────────────────────
+  /cities:
+    get:
+      tags: [Cities]
+      summary: Get city feasibility data
+      security: []
+      responses:
+        '200': { description: City list with feasibility scores }
+
+  # ── Documents ─────────────────────────────────────────────────────────────────
+  /documents:
+    get:
+      tags: [Documents]
+      summary: List documents with file sizes
+      security: []
+      responses:
+        '200': { description: Document list }
+
+  # ── Reviews ───────────────────────────────────────────────────────────────────
+  /reviews:
+    get:
+      tags: [Reviews]
+      summary: Get reviews for an entity
+      security: []
+      parameters:
+        - { name: type, in: query, schema: { type: string, enum: [event, talent, venue] } }
+        - { name: id, in: query, schema: { type: integer } }
+      responses:
+        '200': { description: Review list with avg rating }
+    post:
+      tags: [Reviews]
+      summary: Submit a review
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reviewable_type, reviewable_id, rating]
+              properties:
+                reviewable_type: { type: string }
+                reviewable_id: { type: integer }
+                rating: { type: integer, minimum: 1, maximum: 5 }
+                comment: { type: string }
+      responses:
+        '201': { description: Review created }
+        '422': { description: Already reviewed }
+
+  # ── Messages ──────────────────────────────────────────────────────────────────
+  /messages/conversations:
+    get:
+      tags: [Messages]
+      summary: Get conversation list
+      responses:
+        '200': { description: Conversation list with unread counts }
+
+  /messages/unread:
+    get:
+      tags: [Messages]
+      summary: Get unread message count
+      responses:
+        '200': { description: Unread count }
+
+  /messages/{userId}:
+    get:
+      tags: [Messages]
+      summary: Get message thread with user
+      parameters: [{ name: userId, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Message thread (marks as read) }
+
+  /messages:
+    post:
+      tags: [Messages]
+      summary: Send a message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [receiver_id, content]
+              properties:
+                receiver_id: { type: integer }
+                content: { type: string }
+      responses:
+        '201': { description: Message sent }
+
+  # ── Partners ──────────────────────────────────────────────────────────────────
+  /partners:
+    get:
+      tags: [Partners]
+      summary: List partners with pipeline meta
+      responses:
+        '200': { description: Partner list }
+    post:
+      tags: [Partners]
+      summary: Add partner
+      responses:
+        '201': { description: Partner created }
+
+  /partners/{id}/loi/send:
+    post:
+      tags: [Partners]
+      summary: Mark LOI as sent
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Status updated to loi_sent }
+
+  /partners/{id}/loi/sign:
+    post:
+      tags: [Partners]
+      summary: Mark LOI as signed
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Status updated to loi_signed }
+
+  # ── Advisory Board ────────────────────────────────────────────────────────────
+  /advisory-board:
+    get:
+      tags: [Advisory Board]
+      summary: List advisory board members
+      responses:
+        '200': { description: Member list with meta }
+    post:
+      tags: [Advisory Board]
+      summary: Add member
+      responses:
+        '201': { description: Member added }
+
+  # ── Phase 3: Venue Sites ──────────────────────────────────────────────────────
+  /venue-sites:
+    get:
+      tags: [Phase 3]
+      summary: List venue sites with pipeline meta
+      responses:
+        '200': { description: Site list }
+    post:
+      tags: [Phase 3]
+      summary: Add venue site
+      responses:
+        '201': { description: Site added }
+
+  /venue-sites/{id}:
+    put:
+      tags: [Phase 3]
+      summary: Update venue site
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Updated }
+    delete:
+      tags: [Phase 3]
+      summary: Remove venue site
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '204': { description: Deleted }
+
+  # ── Phase 3: Financing ────────────────────────────────────────────────────────
+  /financing:
+    get:
+      tags: [Phase 3]
+      summary: List financing LOIs
+      responses:
+        '200': { description: LOI list with totals }
+    post:
+      tags: [Phase 3]
+      summary: Add financing LOI
+      responses:
+        '201': { description: LOI added }
+
+  /phase3/summary:
+    get:
+      tags: [Phase 3]
+      summary: Phase 3 gate summary (funds, sites, financing)
+      responses:
+        '200': { description: Phase 3 summary with gate3_ready flag }
+
+  # ── Admin ─────────────────────────────────────────────────────────────────────
+  /admin/overview:
+    get:
+      tags: [Admin]
+      summary: Platform overview stats
+      responses:
+        '200': { description: Users, talents, events, sponsors, tickets, reviews counts }
+
+  /admin/revenue:
+    get:
+      tags: [Admin]
+      summary: Revenue report
+      responses:
+        '200': { description: Full revenue breakdown }
+
+  /admin/users:
+    get:
+      tags: [Admin]
+      summary: List all users
+      responses:
+        '200': { description: Paginated user list }
+
+  /admin/users/{id}/toggle:
+    put:
+      tags: [Admin]
+      summary: Toggle user active status
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: User updated }
+
+  /admin/talents/{id}/verify:
+    put:
+      tags: [Admin]
+      summary: Verify a talent
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Talent verified }
+
+  # ── System ────────────────────────────────────────────────────────────────────
+  /system/stats:
+    get:
+      tags: [System]
+      summary: System statistics (PHP version, disk, memory)
+      responses:
+        '200': { description: System stats }
+
+  /test:
+    get:
+      tags: [System]
+      summary: Health check
+      security: []
+      responses:
+        '200': { description: API is working }
+
+tags:
+  - { name: Authentication, description: User auth and session management }
+  - { name: Talents, description: Talent profile management }
+  - { name: Events, description: Event creation and management }
+  - { name: Tickets, description: Ticket purchase and check-in }
+  - { name: Payments, description: Paystack payment processing }
+  - { name: Sponsors, description: Sponsor relationship management }
+  - { name: Phases, description: Phase-gated strategy tracking }
+  - { name: Finance, description: Financial console and fund tracking }
+  - { name: Venues, description: Venue management }
+  - { name: Cities, description: City feasibility data }
+  - { name: Documents, description: Document hub }
+  - { name: Reviews, description: Event and talent reviews }
+  - { name: Messages, description: Direct messaging }
+  - { name: Partners, description: Partner LOI pipeline }
+  - { name: Advisory Board, description: Governance and advisory management }
+  - { name: Phase 3, description: Financial readiness — venue sites and financing }
+  - { name: Admin, description: Platform administration }
+  - { name: System, description: System health and monitoring }
