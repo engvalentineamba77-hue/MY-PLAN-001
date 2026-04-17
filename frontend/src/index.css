@@ -73,6 +73,28 @@
   --transition-slow: 350ms ease-in-out;
 }
 
+.dark {
+  /* Dark Mode - Inverted Palette */
+  --color-bg: #0F172A;           /* Slate-900 - Dark background */
+  --color-surface: #1E293B;      /* Slate-800 - Card surfaces */
+  --color-surface-dark: #334155;  /* Slate-700 - Hover surfaces */
+  --color-text: #F8FAFC;         /* Slate-50 - Primary text */
+  --color-text-secondary: #CBD5E1; /* Slate-300 - Secondary text */
+  --color-muted: #94A3B8;        /* Slate-400 - Muted text */
+  --color-border: #334155;       /* Slate-700 - Borders */
+  --color-border-dark: #475569;  /* Slate-600 - Active borders */
+  
+  --gradient-primary: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+  --gradient-surface: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+  --gradient-card: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.4);
+  --shadow-gold: 0 4px 20px -2px rgb(255 215 0 / 0.2);
+}
+
 @layer base {
   /* Import Google Fonts */
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
@@ -88,7 +110,9 @@
   }
   
   body {
-    @apply bg-white text-black font-sans antialiased;
+    @apply font-sans antialiased transition-colors duration-300;
+    background-color: var(--color-bg);
+    color: var(--color-text);
     font-family: var(--font-family-primary);
     line-height: 1.6;
     letter-spacing: -0.025em;

@@ -1,0 +1,78 @@
+/**
+ * MOSQUITO DESIGN SYSTEM: "Sophisticated Street-Luxury"
+ * Philosophy: Russian Structural Engineering (Brutalism) x Black Cultural Aesthetics (Soul)
+ */
+
+// --- THE PALETTE (The Golden Connect) ---
+$color-matte-black: #0A0A0A; // The Foundation
+$color-deep-ash:    #1A1A1A; // Surface elevation
+$color-gold:        #D4AF37; // The Soul / Interaction
+$color-gold-glow:   rgba(212, 175, 55, 0.3);
+$color-army-green:  #4B5320; // Resilience / Tactical
+$color-smoke:       #E0E0E0; // Typography Contrast
+
+// --- STRUCTURE (The Iron Shell) ---
+$radius-brutalist: 2px;     // Sharp, modular edges
+$radius-modular:   8px;     // Standard flow
+$border-weight:    1px;
+$transition-vibe:  all 0.4s cubic-bezier(0.25, 1, 0.5, 1); // Smooth 'soulful' flow
+
+// --- TYPOGRAPHY ---
+$font-weight-heavy: 800;    // Structural impact
+$font-weight-vibe:  300;    // Elegant contrast
+
+// --- CORE UTILITIES ---
+
+:root {
+    --mosquito-bg: #{$color-matte-black};
+    --mosquito-gold: #{$color-gold};
+    --mosquito-ash: #{$color-deep-ash};
+}
+
+.iron-shell {
+    background-color: $color-matte-black;
+    border: $border-weight solid $color-deep-ash;
+    border-radius: $radius-brutalist;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, $color-gold, transparent);
+    }
+}
+
+.golden-connect {
+    color: $color-gold;
+    text-shadow: 0 0 10px $color-gold-glow;
+    transition: $transition-vibe;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: $font-weight-heavy;
+
+    &:hover {
+        color: $color-smoke;
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+}
+
+.vibe-card {
+    background: $color-deep-ash;
+    padding: 1.5rem;
+    border-radius: $radius-modular;
+    border-left: 4px solid $color-army-green;
+    
+    h3 {
+        color: $color-gold;
+        margin-bottom: 0.5rem;
+    }
+    
+    color: $color-smoke;
+}

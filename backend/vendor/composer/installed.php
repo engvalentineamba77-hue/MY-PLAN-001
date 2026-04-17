@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'valion/strategy-backend',
-        'pretty_version' => '1.0.0+no-version-set',
-        'version' => '1.0.0.0',
-        'reference' => null,
+        'pretty_version' => 'dev-copilot/vscode-mo1c2t3n-ofh8',
+        'version' => 'dev-copilot/vscode-mo1c2t3n-ofh8',
+        'reference' => '9b5e9d8e86bb078998bb74f8c93bc2d5457c5391',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -1266,9 +1266,9 @@
             'dev_requirement' => false,
         ),
         'valion/strategy-backend' => array(
-            'pretty_version' => '1.0.0+no-version-set',
-            'version' => '1.0.0.0',
-            'reference' => null,
+            'pretty_version' => 'dev-copilot/vscode-mo1c2t3n-ofh8',
+            'version' => 'dev-copilot/vscode-mo1c2t3n-ofh8',
+            'reference' => '9b5e9d8e86bb078998bb74f8c93bc2d5457c5391',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
